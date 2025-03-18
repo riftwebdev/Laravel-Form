@@ -11,4 +11,8 @@ class RiftFormCommandServiceProvider extends ServiceProvider
             GeneratePackageLanguageFile::class,
         ]);
     }
+
+    public function boot()
+    {
+    }
 }

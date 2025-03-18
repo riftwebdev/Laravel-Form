@@ -24,6 +24,10 @@ class RiftFormViewDirectiveServiceProvider
         'put' => 'post',
         'delete' => 'post',
     ];
+
+    public function register()
+    {
+    }
     public function boot()
     {
         // Register custom Blade directive

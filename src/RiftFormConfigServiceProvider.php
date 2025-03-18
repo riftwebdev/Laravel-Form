@@ -5,6 +5,9 @@ namespace Riftweb\Form;
 use Illuminate\Support\ServiceProvider;
 class RiftFormConfigServiceProvider extends ServiceProvider
 {
+    public function register()
+    {
+    }
     public function boot()
     {
         $this->publishes([

@@ -8,6 +8,9 @@ use Riftweb\Form\Exceptions\MissingAssetsException;
 
 class RiftFormAssetsDirectiveServiceProvider
 {
+    public function register()
+    {
+    }
     public function boot()
     {
         $this->publishes([
