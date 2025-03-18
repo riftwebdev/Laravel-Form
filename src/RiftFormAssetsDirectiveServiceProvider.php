@@ -68,7 +68,7 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
             $translationsJson = json_encode($translations);
 
             // Return the script tag with translations in JS
-            return "<script>window.formAxiosTranslations = $translationsJson;</script>";
+            return "<script>window.riftFormTranslations = $translationsJson;</script>";
         });
     }
 }

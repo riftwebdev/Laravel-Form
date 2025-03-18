@@ -8,11 +8,11 @@ use Riftweb\Form\Exceptions\InvalidParametersException;
 
 class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 {
-    private const AVAILABLE_METHODS = ['store', 'update', 'patch', 'put', 'get', 'post', 'delete'];
-    private const REGULAR_METHODS = ['get', 'post'];
-    private const LARAVEL_METHODS = ['store', 'patch', 'put', 'delete'];
+    public const AVAILABLE_METHODS = ['store', 'update', 'patch', 'put', 'get', 'post', 'delete'];
+    public const REGULAR_METHODS = ['get', 'post'];
+    public const LARAVEL_METHODS = ['store', 'patch', 'put', 'delete'];
 
-    private const LARAVEL_METHODS_MAPPING = [
+    public const LARAVEL_METHODS_MAPPING = [
         'store' => 'post',
         'update' => 'patch',
         'patch' => 'patch',
@@ -36,13 +36,13 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
             $parameters = explode(',', str_replace(['(', ')', ' ', '"'], '', $expression));
 
             if (count($parameters) !== 3) {
-                throw new InvalidParametersException();
+                throw new InvalidParametersException(implode(', ', $parameters));
             }
 
             [$action, $laravelMethod, $dataType] = $parameters;
 
             if (!in_array($laravelMethod, self::AVAILABLE_METHODS)) {
-                throw new InvalidMethodException();
+                throw new InvalidMethodException($laravelMethod);
             }
 
             $laravelMethod = in_array($laravelMethod, self::LARAVEL_METHODS) ?
