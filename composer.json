@@ -45,14 +45,16 @@
         "format": "php-cs-fixer fix --allow-risky=yes",
         "analyse": "phpstan analyse",
         "post-install-cmd": [
+            "echo 'Running post-install-cmd...'",
             "php artisan clear-compiled",
             "php artisan optimize",
-            "php artisan rift-form:compile-assets"
+            "cd vendor/riftweb/laravel-form/assets && npm install && npm run dev"
         ],
         "post-update-cmd": [
+            "echo 'Running post-update-cmd...'",
             "php artisan clear-compiled",
             "php artisan optimize",
-            "php artisan rift-form:compile-assets"
+            "cd vendor/riftweb/laravel-form/assets && npm install && npm run prod"
         ]
     }
 }
