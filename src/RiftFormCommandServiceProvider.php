@@ -8,7 +8,7 @@ class RiftFormCommandServiceProvider extends ServiceProvider
     public function register()
     {
         $this->commands([
-            GeneratePackageLanguageFile::class,
+            GenerateFormTranslationCommand::class,
         ]);
     }
 
