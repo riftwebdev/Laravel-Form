@@ -15,8 +15,8 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->publishes([
-            __DIR__ . '/assets/public/app.js' => public_path('assets/js/vendor/riftweb-form.js'),
-            __DIR__ . '/assets/public/app.css' => public_path('assets/css/vendor/riftweb-form.css'),
+            __DIR__ . '/../assets/public/js/app.js' => public_path('assets/js/vendor/riftweb-form.js'),
+            __DIR__ . '/../assets/public/css/app.css' => public_path('assets/css/vendor/riftweb-form.css'),
         ], 'laravel-assets');
 
         // Register custom Blade directive
