@@ -1,11 +1,12 @@
 <?php
 
 namespace Riftweb\Form;
+use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Riftweb\Form\Exceptions\InvalidMethodException;
 use Riftweb\Form\Exceptions\InvalidParametersException;
 
-class RiftFormViewDirectiveServiceProvider
+class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 {
     private const AVAILABLE_METHODS = ['store', 'update', 'patch', 'put', 'get', 'post', 'delete'];
     private const REGULAR_METHODS = ['get', 'post'];

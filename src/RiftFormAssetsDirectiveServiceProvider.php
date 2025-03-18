@@ -1,12 +1,13 @@
 <?php
 
 namespace Riftweb\Form;
+use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Riftweb\Form\Exceptions\MissingAssetsException;
 
-class RiftFormAssetsDirectiveServiceProvider
+class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 {
     public function register()
     {
