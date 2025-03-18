@@ -66,11 +66,11 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
                 self::LARAVEL_METHOD_TO_REGULAR_METHOD_MAPPING[$laravelMethod];
 
             $method = strtoupper($method);
-            $laravelMethod = strtoupper($laravelMethod);
+            $laravelMethodLower = strtolower($laravelMethod);
 
 
             // Return the form HTML
-            $text = "<form id=\"$id\" class=\"riftweb-form $classes\" action=\"$action\" method=\"$method\" data-type=\"$dataType\" data-action=\"$laravelMethod\">";
+            $text = "<form id=\"$id\" class=\"riftweb-form $classes\" action=\"$action\" method=\"$method\" data-type=\"$laravelMethodLower\" data-action=\"$laravelMethod\">";
 
             if ($laravelMethod !== $method) {
                 $text .= "<input type=\"hidden\" name=\"_method\" value=\"$laravelMethod\">";
