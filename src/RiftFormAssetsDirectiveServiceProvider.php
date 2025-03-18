@@ -20,9 +20,9 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
         ], 'laravel-assets');
 
         // Register custom Blade directive
-        Blade::directive('axiosFormJs', function () {
-            $jsUrl = mix('assets/js/vendor/riftweb-form.js')?: asset('assets/js/vendor/riftweb-form.js');  // Replace with your actual JS file path
-            $cssUrl = mix('assets/css/vendor/riftweb-form.css')?: asset('assets/css/vendor/riftweb-form.css');  // Replace with your actual CSS file path
+        Blade::directive('riftFormScripts', function () {
+            $jsUrl = asset('assets/js/vendor/riftweb-form.js');  // Replace with your actual JS file path
+            $cssUrl = asset('assets/css/vendor/riftweb-form.css');  // Replace with your actual CSS file path
 
             if (empty($jsUrl) || empty($cssUrl)) {
                 throw new MissingAssetsException();
@@ -32,8 +32,8 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
         });
 
         // Register custom Blade directive to inject translations
-        Blade::directive('formTranslations', function () {
-            $cacheEnabled = config('riftweb-form-axios.cache');
+        Blade::directive('riftFormTranslations', function () {
+            $cacheEnabled = config('riftweb-form-translations.cache');
             $cacheKey = 'riftweb-form-translations';
             $translations = null;
 
@@ -47,12 +47,15 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 
                 // Loop through each language folder and get the translation files
                 foreach ($languages as $language) {
-                    $langFiles = File::allFiles($language . '/forms');
+                    $path = $language . '/forms';
+                    if (File::exists($path)) {
+                        $langFiles = File::allFiles($language . '/forms');
 
-                    foreach ($langFiles as $file) {
-                        // Get the filename without extension to use as a key
-                        $key = basename($file, '.php');
-                        $translations[$language][$key] = include($file->getRealPath());
+                        foreach ($langFiles as $file) {
+                            // Get the filename without extension to use as a key
+                            $key = basename($file, '.php');
+                            $translations[$language][$key] = include($file->getRealPath());
+                        }
                     }
                 }
 
