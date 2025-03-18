@@ -1,5 +1,5 @@
 const mix = require('laravel-mix');
 
-mix.js('assets/js/app.js', 'public/js')
-    .sass('assets/sass/app.scss', 'public/css')
+mix.js('assets/app.js', 'public/js')
+    .sass('assets/app.scss', 'public/css')
     .version();
