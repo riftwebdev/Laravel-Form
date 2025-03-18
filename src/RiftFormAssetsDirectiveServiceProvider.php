@@ -49,19 +49,19 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
             }
 
             if (!$cacheEnabled || !$translations) {
-                $languages = File::directories(lang_path($locale));  // Get all the language directories
                 $translations = [];
 
-                // Loop through each language folder and get the translation files
-                foreach ($languages as $language) {
-                    $path = $language . '/forms';
-                    if (File::exists($path)) {
-                        $langFiles = File::allFiles($language . '/forms');
+                $directory = lang_path($locale . '/' . 'forms');
+                if (File::exists($directory)) {
+                    $langFiles = File::allFiles($directory);
 
-                        foreach ($langFiles as $file) {
-                            // Get the filename without extension to use as a key
-                            $key = basename($file, '.php');
-                            $translations[$language][$key] = include($file->getRealPath());
+                    foreach ($langFiles as $file) {
+                        // Get the filename without extension to use as a key
+                        $fileName = $file->getFilenameWithoutExtension();
+                        $translations[$fileName] = include($file->getRealPath());
+
+                        if (isset($translations[$fileName]['notifications'])) {
+                            $translations[$fileName] = $translations[$fileName]['notifications'];
                         }
                     }
                 }
