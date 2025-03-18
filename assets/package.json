@@ -1,0 +1,10 @@
+{
+  "name": "your-composer-package",
+  "version": "1.0.0",
+  "dependencies": {
+    "riftweb-form-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "laravel-mix": "^6.0.0"
+  }
+}
