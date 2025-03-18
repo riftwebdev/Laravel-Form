@@ -33,13 +33,18 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
     {
         // Register custom Blade directive
         Blade::directive('riftForm', function ($expression) {
-            $parameters = explode(',', str_replace(['(', ')', ' ', '"'], '', $expression));
+            // Parse parameters correctly
+            $parameters = collect(explode(',', $expression))
+                ->map(fn ($param) => trim($param, " \t\n\r\0\x0B'\""));
 
-            if (count($parameters) !== 3) {
+            if ($parameters->count() !== 3) {
                 throw new InvalidParametersException(implode(', ', $parameters));
             }
 
-            [$action, $laravelMethod, $dataType] = $parameters;
+            // Extract individual parameters
+            $action = $parameters->get(0);
+            $laravelMethod = $parameters->get(1);
+            $dataType = $parameters->get(2);
 
             if (!in_array($laravelMethod, self::AVAILABLE_METHODS)) {
                 throw new InvalidMethodException($laravelMethod);
