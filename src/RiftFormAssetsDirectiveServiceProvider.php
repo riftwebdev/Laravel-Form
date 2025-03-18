@@ -17,7 +17,7 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/../assets/public/app.js' => public_path('assets/js/vendor/riftweb-form.js'),
             __DIR__ . '/../assets/public/app.css' => public_path('assets/css/vendor/riftweb-form.css'),
-        ], 'public');
+        ], 'laravel-assets');
 
         // Register custom Blade directive
         Blade::directive('axiosFormJs', function () {
