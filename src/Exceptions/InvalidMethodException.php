@@ -9,10 +9,10 @@ class InvalidMethodException extends Exception
 {
     public function __construct($message = null, $code = 500, Exception $previous = null)
     {
-        $message = "Invalid Laravel Method passed to @riftForm directive.";
-        $message .= ' Received [' . $message . ']';
-        $message .= ' Available [' . implode(', ', RiftFormViewDirectiveServiceProvider::LARAVEL_METHODS_MAPPING) . ']';
+        $errorMessage = "Invalid Laravel Method passed to @riftForm directive.";
+        $errorMessage .= ' Received [' . $message . ']';
+        $errorMessage .= ' Available [' . implode(', ', RiftFormViewDirectiveServiceProvider::LARAVEL_METHODS_MAPPING) . ']';
 
-        parent::__construct($message, $code, $previous);
+        parent::__construct($errorMessage, $code, $previous);
     }
 }
