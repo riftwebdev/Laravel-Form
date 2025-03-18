@@ -10,8 +10,8 @@ use Riftweb\Form\Exceptions\MissingAssetsException;
 
 /**
  * @mixin \Illuminate\View\Compilers\BladeCompiler
- * @method void riftForm(string $action, string $method, string $dataType)
- * @method void endRiftForm()
+ * @method void riftFormScripts()
+ * @method void riftFormTranslations()
  */
 class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 {

@@ -8,6 +8,8 @@ use Riftweb\Form\Exceptions\InvalidParametersException;
 
 /**
  * @mixin \Illuminate\View\Compilers\BladeCompiler
+ * @method void riftForm(string $action, string $method, string $dataType, string $id, string $classes)
+ * @method void endRiftForm()
  */
 class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 {
@@ -41,13 +43,15 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
                 ->map(fn ($param) => trim($param, " \t\n\r\0\x0B'\""));
 
             if ($parameters->count() !== 3) {
-                throw new InvalidParametersException(implode(', ', $parameters));
+                throw new InvalidParametersException(implode(', ', $parameters->toArray()));
             }
 
             // Extract individual parameters
             $action = $parameters->get(0);
             $laravelMethod = $parameters->get(1);
             $dataType = $parameters->get(2);
+            $id = $parameters->get(3);
+            $classes = $parameters->get(4);
 
             if (!in_array($laravelMethod, self::AVAILABLE_METHODS)) {
                 throw new InvalidMethodException($laravelMethod);
@@ -66,7 +70,7 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 
 
             // Return the form HTML
-            $text = "<form class=\"riftweb-form\" action=\"$action\" method=\"$method\" data-type=\"$dataType\" data-action=\"$laravelMethod\">";
+            $text = "<form id=\"$id\" class=\"riftweb-form\ $classes\" action=\"$action\" method=\"$method\" data-type=\"$dataType\" data-action=\"$laravelMethod\">";
 
             if ($laravelMethod !== $method) {
                 $text .= "<input type=\"hidden\" name=\"_method\" value=\"$laravelMethod\">";
