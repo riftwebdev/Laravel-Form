@@ -15,7 +15,7 @@ class RiftFormConfigServiceProvider extends ServiceProvider
         ], 'config');
 
         $this->mergeConfigFrom(
-            __DIR__.'/../config/riftweb-form.php', // Path to your config file in the package
+            __DIR__.'/Config/riftweb-form.php', // Path to your config file in the package
             'riftweb-form' // The config name that will be accessed globally
         );
     }
