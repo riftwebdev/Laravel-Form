@@ -1,6 +1,7 @@
 <?php
 
 namespace Riftweb\Form;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
@@ -39,7 +40,8 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
         // Register custom Blade directive to inject translations
         Blade::directive('riftFormTranslations', function () {
             $cacheEnabled = config('riftweb-form-translations.cache');
-            $cacheKey = 'riftweb-form-translations';
+            $locale = Lang::getLocale();
+            $cacheKey = 'riftweb-form-translations.' . $locale;
             $translations = null;
 
             if ($cacheEnabled) {
@@ -47,7 +49,7 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
             }
 
             if (!$cacheEnabled || !$translations) {
-                $languages = File::directories(lang_path());  // Get all the language directories
+                $languages = File::directories(lang_path($locale));  // Get all the language directories
                 $translations = [];
 
                 // Loop through each language folder and get the translation files
