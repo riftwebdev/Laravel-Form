@@ -1,6 +1,6 @@
 <?php
 
-namespace Riftweb\YourPackage\Console\Commands;
+namespace Riftweb\Form\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
