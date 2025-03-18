@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Blade;
 use Riftweb\Form\Exceptions\InvalidMethodException;
 use Riftweb\Form\Exceptions\InvalidParametersException;
 
+/**
+ * @mixin \Illuminate\View\Compilers\BladeCompiler
+ */
 class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 {
     public const AVAILABLE_METHODS = ['store', 'update', 'patch', 'put', 'get', 'post', 'delete'];
@@ -63,10 +66,10 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 
 
             // Return the form HTML
-            $text = "<form class=\"riftweb-form\" action=\"$action\" method=\"$laravelMethod\" data-type=\"$dataType\">";
+            $text = "<form class=\"riftweb-form\" action=\"$action\" method=\"$method\" data-type=\"$dataType\" data-action=\"$laravelMethod\">";
 
             if ($laravelMethod !== $method) {
-                $text .= "<input type=\"hidden\" name=\"_method\" value=\"$method\">";
+                $text .= "<input type=\"hidden\" name=\"_method\" value=\"$laravelMethod\">";
             }
 
             $text .= csrf_field();

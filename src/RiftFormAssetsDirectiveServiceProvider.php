@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Riftweb\Form\Exceptions\MissingAssetsException;
 
+/**
+ * @mixin \Illuminate\View\Compilers\BladeCompiler
+ */
 class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 {
     public function register()
