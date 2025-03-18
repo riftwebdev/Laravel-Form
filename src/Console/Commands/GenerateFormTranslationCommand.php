@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\File;
 
 class GenerateFormTranslationCommand extends Command
 {
-    protected $signature = 'riftweb:generate-form-translations {type} {language?}';
+    protected $signature = 'rift-form:generate-translations {type} {language?}';
     protected $description = 'Generate the language files based on a type (usually a model).';
 
     public function __construct()
