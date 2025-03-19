@@ -35,6 +35,6 @@ class RiftFormComponent extends Component
 
     public function render()
     {
-        return view('components.rift-form-component');
+        return view('rift-form-component::components.rift-form-component');
     }
 }
