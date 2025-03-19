@@ -15,6 +15,6 @@ class RiftFormComponentServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'rift-form-component');
 
-        Blade::component('rift-form-component', RiftFormComponent::class);
+        Blade::component(RiftFormComponent::class, 'rift-form-component');
     }
 }
