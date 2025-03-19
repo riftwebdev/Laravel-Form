@@ -1,6 +1,6 @@
 <form
 		@if($id) id="{{ $id }}" @endif
-		@class(['rift-form', $classes])
+		@class(['riftweb-form', $classes])
 		method="{{ $formMethod }}"
 		action="{{ $url }}"
 		data-type="{{ $type }}"
