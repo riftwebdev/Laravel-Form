@@ -8,10 +8,10 @@
     "prod": "npm run production",
     "production": "mix --production"
   },
-  "name": "your-composer-package",
+  "name": "riftweb-laravel-form",
   "version": "1.0.0",
   "dependencies": {
-    "riftweb-form-js": "^2.0.5"
+    "riftweb-form-js": "^3.0.0"
   },
   "devDependencies": {
     "laravel-mix": "^6.0.0"
