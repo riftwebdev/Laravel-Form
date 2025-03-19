@@ -3,7 +3,7 @@
 namespace Riftweb\Form\Exceptions;
 
 use Exception;
-use Riftweb\Form\RiftFormViewDirectiveServiceProvider;
+use Riftweb\Form\RiftFormComponentServiceProvider;
 
 class InvalidParametersException extends Exception
 {

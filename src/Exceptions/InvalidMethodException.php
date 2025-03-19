@@ -3,7 +3,7 @@
 namespace Riftweb\Form\Exceptions;
 
 use Exception;
-use Riftweb\Form\RiftFormViewDirectiveServiceProvider;
+use Riftweb\Form\RiftFormComponentServiceProvider;
 
 class InvalidMethodException extends Exception
 {
@@ -11,7 +11,7 @@ class InvalidMethodException extends Exception
     {
         $errorMessage = "Invalid Laravel Method passed to @riftForm directive.";
         $errorMessage .= ' Received [' . $message . ']';
-        $errorMessage .= ' Available [' . implode(', ', RiftFormViewDirectiveServiceProvider::LARAVEL_METHODS_MAPPING) . ']';
+        $errorMessage .= ' Available [' . implode(', ', RiftFormComponentServiceProvider::LARAVEL_METHODS_MAPPING) . ']';
 
         parent::__construct($errorMessage, $code, $previous);
     }

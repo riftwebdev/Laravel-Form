@@ -10,7 +10,7 @@ class RiftFormServiceProvider extends ServiceProvider
         $this->app->register(RiftFormConfigServiceProvider::class);
         $this->app->register(RiftFormAssetsDirectiveServiceProvider::class);
         $this->app->register(RiftFormCommandServiceProvider::class);
-        $this->app->register(RiftFormViewDirectiveServiceProvider::class);
+        $this->app->register(RiftFormComponentServiceProvider::class);
     }
     public function boot()
     {
