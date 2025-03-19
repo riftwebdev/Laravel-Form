@@ -59,7 +59,7 @@ class RiftFormMethodMapping
         return match ($action) {
             'PATCH' => 'PATCH',
             'PUT' => 'PUT',
-            'DESTROY' => 'DELETE',
+            'DELETE' => 'DELETE',
             default => null
         };
     }
