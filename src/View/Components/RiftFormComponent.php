@@ -8,9 +8,9 @@ use Riftweb\Form\Mappings\RiftFormMethodMapping;
 
 class RiftFormComponent extends Component
 {
-    public bool $hasErrors;
     public string $formMethod;
     public ?string $laravelMethod;
+    protected RiftFormMethodMapping $riftFormMethodMapping;
 
     public function __construct(
         public string $url,
@@ -35,6 +35,6 @@ class RiftFormComponent extends Component
 
     public function render()
     {
-        return view('riftweb-form::components.rift-form-component');
+        return view('rift-form-component::components.rift-form-component');
     }
 }
