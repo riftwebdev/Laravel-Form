@@ -70,7 +70,7 @@ class RiftFormViewDirectiveServiceProvider extends ServiceProvider
 
 
             // Return the form HTML
-            $text = "<form id=\"$id\" class=\"riftweb-form $classes\" action=\"$action\" method=\"$method\" data-type=\"$laravelMethodLower\" data-action=\"$laravelMethod\">";
+            $text = "<form id=\"$id\" class=\"riftweb-form $classes\" action=\"$action\" method=\"$method\" data-type=\"$dataType\" data-action=\"$laravelMethodLower\">";
 
             if ($laravelMethod !== $method) {
                 $text .= "<input type=\"hidden\" name=\"_method\" value=\"$laravelMethod\">";
