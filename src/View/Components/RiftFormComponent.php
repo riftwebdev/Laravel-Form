@@ -19,7 +19,7 @@ class RiftFormComponent extends Component
         public string $id = '',
         public string $classes = ''
     ) {
-        $this->riftFormMethodMapping = new RiftFormMethodMapping();
+        $this->riftFormMethodMapping = app(RiftFormMethodMapping::class);
 
         $this->action = $this->riftFormMethodMapping
             ->normalizeAction(strtoupper($this->action));
