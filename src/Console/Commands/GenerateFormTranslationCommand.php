@@ -38,14 +38,21 @@ class GenerateFormTranslationCommand extends Command
         $this->generateFileForAllLanguages($type);
     }
 
-    private function createDirectory($path): void
+    private function createDirectory($path): bool
     {
-        if (!File::exists($path)) {
-            File::makeDirectory($path, 0755, true);
-        } else {
-            $this->info("Directory already exists: {$path}");
-            $this->info("Changing permissions to 0755");
-            File::chmod($path, 0755);
+        try {
+            if (!File::exists($path)) {
+                File::makeDirectory($path, 0755, true);
+            } else {
+                $this->info("Directory already exists: {$path}");
+                $this->info("Changing permissions to 0755");
+                File::chmod($path, 0755);
+            }
+            return true;
+        } catch (\Throwable $e) {
+            $this->error("Error changing permissions: {$e->getMessage()}");
+            report($e);
+            return false;
         }
     }
 
@@ -84,7 +91,11 @@ class GenerateFormTranslationCommand extends Command
         $langDirectory = lang_path($language) . '/forms';
 
         // Ensure the forms directory exists
-        $this->createDirectory($langDirectory);
+        $createdDirectory = $this->createDirectory($langDirectory);
+
+        if (!$createdDirectory) {
+            return;
+        }
 
         $demoFilePath = $this->getExampleFilePath($language);
         $targetFile = $langDirectory . "/{$type}.php";
@@ -116,6 +127,10 @@ class GenerateFormTranslationCommand extends Command
     {
         // Scan the lang directory for all language folders
         $languageDirs = File::directories(lang_path());
+
+        $languageDirs = array_filter($languageDirs, function ($dir) {
+            return basename($dir) !== 'vendor';
+        });
 
         foreach ($languageDirs as $languageDir) {
             $language = basename($languageDir);
