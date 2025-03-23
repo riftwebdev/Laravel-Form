@@ -33,7 +33,7 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
                 throw new MissingAssetsException();
             }
             // Output the <link> and <script> tags for CSS and JS
-            return "<?php echo '<link rel=\"stylesheet\" href=\"$cssUrl\">'; ?>\r\n<?php echo '<script src=\"$jsUrl\"></script>'; ?>";
+            return "<?php echo '<script defer src=\"$jsUrl\"></script>'; ?>";
         });
 
         // Register custom Blade directive to inject translations
