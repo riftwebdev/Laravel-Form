@@ -64,7 +64,7 @@ class GenerateFormTranslationCommand extends Command
 
         $localeFileExists = File::exists($this->exampleFilesPath . $localeFile);
 
-        return $demoFile .= $localeFileExists ? $localeFile : $defaultFile;
+        return $demoFile . ($localeFileExists ? $localeFile : $defaultFile);
     }
 
     private function generateGeneralTranslation($langDirectory): void
