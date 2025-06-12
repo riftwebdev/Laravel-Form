@@ -2,8 +2,8 @@
 
 namespace Riftweb\Form\View\Components;
 
-use Illuminate\View\Component;
 use Illuminate\Support\ViewErrorBag;
+use Illuminate\View\Component;
 use Riftweb\Form\Mappings\RiftFormMethodMapping;
 
 class RiftFormComponent extends Component
@@ -13,12 +13,13 @@ class RiftFormComponent extends Component
     protected RiftFormMethodMapping $riftFormMethodMapping;
 
     public function __construct(
-        public string $url,
-        public string $action,
-        public string $type,
-        public string $id = '',
-        public string $classes = ''
-    ) {
+        public string  $url,
+        public string  $action,
+        public string  $type,
+        public ?string $id = null,
+        public ?string $classes = null
+    )
+    {
         $this->riftFormMethodMapping = app(RiftFormMethodMapping::class);
 
         $this->action = $this->riftFormMethodMapping
