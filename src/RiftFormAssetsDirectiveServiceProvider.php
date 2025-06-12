@@ -1,11 +1,12 @@
 <?php
 
 namespace Riftweb\Form;
-use Illuminate\Support\Facades\Lang;
-use Illuminate\Support\ServiceProvider;
+
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\ServiceProvider;
 use Riftweb\Form\Exceptions\MissingAssetsException;
 
 /**
@@ -15,10 +16,11 @@ use Riftweb\Form\Exceptions\MissingAssetsException;
  */
 class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
     }
-    public function boot()
+
+    public function boot(): void
     {
         $this->publishes([
             __DIR__ . '/../assets/public/js/app.js' => public_path('assets/js/vendor/riftweb-form.js')
@@ -26,8 +28,8 @@ class RiftFormAssetsDirectiveServiceProvider extends ServiceProvider
 
         // Register custom Blade directive
         Blade::directive('riftFormScripts', function () {
-            $jsUrl = asset('assets/js/vendor/riftweb-form.js');  // Replace with your actual JS file path
-            $cssUrl = asset('assets/css/vendor/riftweb-form.css');  // Replace with your actual CSS file path
+            $jsUrl = asset('assets/js/vendor/riftweb-form.js');
+            $cssUrl = asset('assets/css/vendor/riftweb-form.css');
 
             if (empty($jsUrl) || empty($cssUrl)) {
                 throw new MissingAssetsException();
