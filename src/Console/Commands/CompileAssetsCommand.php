@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\File;
 
 class CompileAssetsCommand extends Command
 {
-    protected string $signature = 'rift-form:compile-assets';
-    protected string $description = 'Install npm dependencies and compile assets';
+    protected $signature = 'rift-form:compile-assets';
+    protected $description = 'Install npm dependencies and compile assets';
 
     public function __construct()
     {
