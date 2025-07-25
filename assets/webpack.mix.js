@@ -1,4 +1,4 @@
 const mix = require('laravel-mix');
 
-mix.js('app.js', 'public/js')
-    .version();
+mix.setPublicPath('public'); // Garante que a pasta `public` está dentro da pasta atual
+mix.js('app.js', 'js').version();
