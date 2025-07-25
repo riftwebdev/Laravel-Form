@@ -10,11 +10,6 @@ class CompileAssetsCommand extends Command
     protected $signature = 'rift-form:compile-assets';
     protected $description = 'Install npm dependencies and compile assets';
 
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function handle(): void
     {
         $this->info('Compiling assets...');
