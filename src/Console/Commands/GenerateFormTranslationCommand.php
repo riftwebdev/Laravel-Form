@@ -9,8 +9,8 @@ use Throwable;
 class GenerateFormTranslationCommand extends Command
 {
     public string $exampleFilesPath;
-    protected string $signature = 'rift-form:generate-translations {type} {language?}';
-    protected string $description = 'Generate the language files based on a type (usually a model).';
+    protected $signature = 'rift-form:generate-translations {type} {language?}';
+    protected $description = 'Generate the language files based on a type (usually a model).';
 
     public function __construct()
     {
